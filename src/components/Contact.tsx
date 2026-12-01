@@ -147,13 +147,13 @@ export default function Contact() {
                 Email
               </p>
               <a
-                href="mailto:sathishronaldo@2345"
+                href="mailto:sathishronaldo2345@gmail.com"
                 style={{
                   fontFamily: 'var(--font-display)', fontSize: '16px', fontWeight: 400,
                   color: 'var(--text)', textDecoration: 'none', wordBreak: 'break-all',
                 }}
               >
-                sathishronaldo@2345
+                sathishronaldo2345@gmail.com
               </a>
             </div>
 
