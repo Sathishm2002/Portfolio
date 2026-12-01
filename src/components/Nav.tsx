@@ -40,6 +40,8 @@ export default function Nav() {
           boxShadow: scrolled ? '0 8px 32px rgba(180,120,120,0.12)' : 'none',
           transition: 'all 0.4s ease',
           whiteSpace: 'nowrap',
+          maxWidth: 'calc(100vw - 24px)',
+          overflowX: 'auto',
         }}>
           {LINKS.map(link => (
             <button key={link} onClick={() => go(link)} style={{

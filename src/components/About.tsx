@@ -127,10 +127,10 @@ export default function About() {
           </div>
         </div>
 
-        {/* Fact cards: 4-col → 2-col → 2-col on mobile */}
+        {/* Fact cards: 4-col → auto-fit on mobile */}
         <div style={{
           display: 'grid',
-          gridTemplateColumns: isMobile ? '1fr 1fr' : 'repeat(4, 1fr)',
+          gridTemplateColumns: isMobile ? 'repeat(auto-fit, minmax(150px, 1fr))' : 'repeat(4, 1fr)',
           gap: '16px',
         }}>
           {facts.map((f, i) => (

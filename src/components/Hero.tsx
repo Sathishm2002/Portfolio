@@ -85,15 +85,18 @@ export default function Hero() {
       {/* Headline */}
       <h1 className="anim-up d2" style={{
         fontFamily: 'var(--font-display)', fontWeight: 400,
-        fontSize: 'clamp(38px, 8vw, 96px)', lineHeight: 1.08,
+        fontSize: 'clamp(32px, 8.5vw, 96px)', lineHeight: 1.12,
         letterSpacing: '-0.025em', color: 'var(--text)',
-        marginBottom: '16px', maxWidth: '820px',
+        marginBottom: '16px', maxWidth: '820px', width: '100%',
+        wordBreak: 'break-word',
       }}>
         I craft scalable
         <br />
-        <em style={{ fontStyle: 'italic', fontWeight: 300 }}>MERN&nbsp;</em>
+        <em style={{ fontStyle: 'italic', fontWeight: 300 }}>MERN </em>
         <span style={{
-          display: 'inline-block', minWidth: isMobile ? '130px' : '280px', textAlign: 'left',
+          display: 'inline-block',
+          minWidth: isMobile ? '0px' : '280px',
+          textAlign: isMobile ? 'center' : 'left',
           background: 'linear-gradient(135deg, var(--rose) 0%, var(--lavender) 60%, var(--mint) 100%)',
           WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
         }}>
@@ -115,13 +118,13 @@ export default function Hero() {
       {/* CTAs */}
       <div className="anim-up d4" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center', marginBottom: '72px' }}>
         <a href="#projects" onClick={e => { e.preventDefault(); document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }); }} style={{
+          display: 'inline-flex', alignItems: 'center', gap: '8px',
           padding: isMobile ? '13px 28px' : '15px 38px', borderRadius: '100px',
           background: 'linear-gradient(135deg, var(--blush) 0%, var(--lavender) 100%)',
           color: 'var(--text)', fontFamily: 'var(--font-body)', fontWeight: 500, fontSize: isMobile ? '14px' : '15px',
           textDecoration: 'none', cursor: 'pointer', transition: 'all 0.35s ease',
           boxShadow: '0 4px 24px rgba(197,184,240,0.45)',
-        }
-      }
+        }}
                 onMouseEnter={e => { e.currentTarget.style.boxShadow = '0 8px 36px rgba(197,184,240,0.65)'; e.currentTarget.style.transform = 'translateY(-2px)'; }}
           onMouseLeave={e => { e.currentTarget.style.boxShadow = '0 4px 24px rgba(197,184,240,0.45)'; e.currentTarget.style.transform = 'translateY(0)'; }}
  >

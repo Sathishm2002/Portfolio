@@ -109,6 +109,7 @@ export default function Projects() {
   const [filter, setFilter] = useState<Category>("All");
   const [projects, setProjects] = useState<ProjectItem[]>(FALLBACK_PROJECTS);
   const [isMobile, setIsMobile] = useState(false);
+  const [isTablet, setIsTablet] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -128,7 +129,10 @@ export default function Projects() {
   }, []);
 
   useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth <= 640);
+    const check = () => {
+      setIsMobile(window.innerWidth <= 640);
+      setIsTablet(window.innerWidth > 640 && window.innerWidth <= 900);
+    };
     check();
     window.addEventListener("resize", check);
     const o = new IntersectionObserver(
@@ -148,11 +152,7 @@ export default function Projects() {
     filter === "All" ? projects : projects.filter((p) => p.cat === filter);
 
   // columns: mobile=1, tablet=2, desktop=3
-  const cols = isMobile
-    ? "1fr"
-    : typeof window !== "undefined" && window.innerWidth <= 900
-    ? "1fr 1fr"
-    : "repeat(3, 1fr)";
+  const cols = isMobile ? "1fr" : isTablet ? "1fr 1fr" : "repeat(3, 1fr)";
 
   return (
     <section
