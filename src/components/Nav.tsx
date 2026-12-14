@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 
-const LINKS = ['Home', 'About', 'Skills', 'Projects', 'Contact'];
+const LINKS = ['Home', 'About', 'Experience', 'Skills', 'Projects', 'Contact'];
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
