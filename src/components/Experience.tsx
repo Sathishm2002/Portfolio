@@ -23,7 +23,7 @@ const FALLBACK_EXPERIENCES: ExperienceItem[] = [
     role: 'MERN Stack Developer',
     company: 'Your Current Company Name',
     location: 'Chennai, India',
-    period: 'Jan 2025 – Present',
+    period: 'Mar 2025 – Present',
     current: true,
     summary:
       'Building end-to-end full-stack web applications, RESTful APIs, and responsive user interfaces across the MERN ecosystem.',

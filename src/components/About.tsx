@@ -1,12 +1,25 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { Layers, Server, Sprout, Coffee } from 'lucide-react';
-import { API_URL } from '@/lib/api';
+
+function getExactExperience(startYear: number, startMonthIndex: number) {
+  const now = new Date();
+  const totalMonths = Math.max(
+    0,
+    (now.getFullYear() - startYear) * 12 + (now.getMonth() - startMonthIndex)
+  );
+  const years = Math.floor(totalMonths / 12);
+  const months = totalMonths % 12;
+  if (years === 0) return `${months} mo${months === 1 ? '' : 's'}`;
+  if (months === 0) return `${years} yr${years === 1 ? '' : 's'}`;
+  return `${years} yr${years === 1 ? '' : 's'} ${months} mo${months === 1 ? '' : 's'}`;
+}
 
 export default function About() {
   const ref = useRef<HTMLElement>(null);
   const [vis, setVis]           = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [imgError, setImgError] = useState(false);
 
   useEffect(() => {
     const check = () => setIsMobile(window.innerWidth <= 768);
@@ -54,19 +67,45 @@ export default function About() {
                 position: 'relative', overflow: 'hidden',
               }}>
                 <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-                 <img
-  src="/profile.jpg"
-  alt="profileImage"
-  style={{
-    width: isMobile ? 100 : 130,
-    height: isMobile ? 100 : 130,
-    borderRadius: '50%',
-    objectFit: 'cover',
-    marginBottom: '20px',
-    boxShadow: '0 8px 30px rgba(197,184,240,0.4)',
-    border: '3px solid rgba(255,255,255,0.8)',
-  }}
-/>
+                  {!imgError ? (
+                    <img
+                      src="/profile.jpg"
+                      alt="Sathish M"
+                      onError={() => setImgError(true)}
+                      style={{
+                        width: isMobile ? 100 : 130,
+                        height: isMobile ? 100 : 130,
+                        borderRadius: '50%',
+                        objectFit: 'cover',
+                        marginBottom: '20px',
+                        boxShadow: '0 8px 30px rgba(197,184,240,0.4)',
+                        border: '3px solid rgba(255,255,255,0.8)',
+                      }}
+                    />
+                  ) : (
+                    <div
+                      aria-label="Sathish M"
+                      style={{
+                        width: isMobile ? 100 : 130,
+                        height: isMobile ? 100 : 130,
+                        borderRadius: '50%',
+                        marginBottom: '20px',
+                        background: 'linear-gradient(135deg, var(--blush), var(--lavender))',
+                        boxShadow: '0 8px 30px rgba(197,184,240,0.4)',
+                        border: '3px solid rgba(255,255,255,0.8)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        fontFamily: 'var(--font-display)',
+                        fontSize: isMobile ? '34px' : '42px',
+                        fontWeight: 400,
+                        color: 'var(--text)',
+                        letterSpacing: '-0.02em',
+                      }}
+                    >
+                      SM
+                    </div>
+                  )}
                   <p style={{ fontFamily: 'var(--font-display)', fontSize: isMobile ? '18px' : '22px', fontWeight: 400, color: 'var(--text)', marginBottom: '6px' }}>Sathish M</p>
                   <p style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: 'var(--text-soft)' }}>MERN Stack Developer • Chennai</p>
                 </div>
@@ -85,8 +124,8 @@ export default function About() {
               }}>
                 <p style={{ fontFamily: 'var(--font-body)', fontSize: '11px', color: 'var(--text-soft)', marginBottom: '2px' }}>Experience</p>
                 <p style={{ fontFamily: 'var(--font-display)', fontSize: '20px', fontWeight: 400, color: 'var(--text)' }}>
-  {Math.floor((Date.now() - new Date('2025-01-01').getTime()) / (1000 * 60 * 60 * 24 * 365))}+ Years
-</p>
+                  {getExactExperience(2025, 2)}
+                </p>
               </div>
             </div>
           </div>
@@ -106,24 +145,9 @@ export default function About() {
             <p style={{ fontFamily: 'var(--font-body)', fontWeight: 300, fontSize: '16px', lineHeight: 1.8, color: 'var(--text-mid)', marginBottom: '16px' }}>
               I&apos;m a Full-Stack MERN developer with a deep love for building complete, scalable, and performant web applications. I bridge the gap between frontend craft and backend architecture — from responsive React &amp; Next.js interfaces to secure Express APIs and MongoDB databases.
             </p>
-            <p style={{ fontFamily: 'var(--font-body)', fontWeight: 300, fontSize: '16px', lineHeight: 1.8, color: 'var(--text-mid)', marginBottom: '32px' }}>
+            <p style={{ fontFamily: 'var(--font-body)', fontWeight: 300, fontSize: '16px', lineHeight: 1.8, color: 'var(--text-mid)', marginBottom: '0' }}>
               When I&apos;m not writing code, I&apos;m designing database schemas, exploring system architecture, or hunting down the perfect pour-over coffee recipe.
             </p>
-            <a href={`${API_URL}/api/resume`}
-  download="Sathish_M_Resume.pdf"
-  style={{
-    display: 'inline-flex', alignItems: 'center', gap: '8px',
-    padding: '13px 28px', borderRadius: '100px',
-    background: 'linear-gradient(135deg, var(--peach), var(--blush))',
-    color: 'var(--text)', fontFamily: 'var(--font-body)', fontWeight: 500, fontSize: '14px',
-    textDecoration: 'none', cursor: 'pointer', transition: 'all 0.3s ease',
-    boxShadow: '0 4px 20px rgba(245,200,160,0.45)',
-  }}
-  onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 8px 28px rgba(245,200,160,0.6)'; }}
-  onMouseLeave={e => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.boxShadow = '0 4px 20px rgba(245,200,160,0.45)'; }}
->
-  Download Resume
-</a>
           </div>
         </div>
 
