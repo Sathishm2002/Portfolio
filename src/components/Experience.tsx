@@ -20,37 +20,35 @@ interface ExperienceItem {
 
 const FALLBACK_EXPERIENCES: ExperienceItem[] = [
   {
-    role: 'MERN Stack Developer',
-    company: 'Your Current Company Name',
+    role: 'Front end developer',
+    company: 'Doodlebule',
     location: 'Chennai, India',
-    period: 'Mar 2025 – Present',
+    period: 'March 2025 – Present',
     current: true,
     summary:
-      'Building end-to-end full-stack web applications, RESTful APIs, and responsive user interfaces across the MERN ecosystem.',
+      'Working as a Front-End Developer, building responsive and user-friendly web applications using React.js and TypeScript. Responsible for developing reusable UI components, integrating REST APIs, managing application state, and fixing UI and functionality issues.',
     highlights: [
-      'Developed and maintained scalable React & Next.js frontends with clean, reusable component architecture.',
-      'Built secure Node.js & Express.js REST APIs with JWT authentication, middleware, and MongoDB/Mongoose schemas.',
-      'Optimized API response times, database queries, and frontend bundle performance for smoother user experiences.',
+      'Developed responsive web interfaces using React.js and TypeScript.',
+      'Built reusable components using Material UI (MUI).',
+      'Integrated REST APIs and handled backend data.',
+      'Managed application state using Redux Toolkit.',
+      'Fixed UI bugs and improved application performance.',
+      'Worked on dashboards, forms, tables, and data-driven features.',
     ],
-    stack: ['MongoDB', 'Express.js', 'React', 'Node.js', 'Next.js', 'TypeScript'],
+    stack: [
+      'React.js',
+      'JavaScript',
+      'TypeScript',
+      'HTML',
+      'CSS',
+      'Material UI',
+      'Redux Toolkit',
+      'REST APIs',
+      'Git',
+      'GitHub',
+    ],
     accent: 'var(--lavender)',
     accentRgb: '197,184,240',
-  },
-  {
-    role: 'Frontend Developer',
-    company: 'NaviGo Tech Solutions',
-    location: 'Chennai, India',
-    period: '2022 – 2024',
-    current: false,
-    summary:
-      'Contributed to scalable UI component libraries and responsive web interfaces with a focus on accessibility and motion.',
-    highlights: [
-      'Built reusable UI primitives including forms, cards, navigation, and dashboard widgets.',
-      'Collaborated with designers to translate Figma concepts into pixel-perfect, mobile-first interfaces.',
-    ],
-    stack: ['React', 'JavaScript', 'CSS3', 'Tailwind CSS', 'Framer Motion'],
-    accent: 'var(--peach)',
-    accentRgb: '245,200,160',
   },
 ];
 
